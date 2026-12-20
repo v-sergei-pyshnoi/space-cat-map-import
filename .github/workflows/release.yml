@@ -1,0 +1,83 @@
+name: Release
+
+# Run by hand: Actions → Release → Run workflow.
+# Builds module.zip, creates the tag v<version> and publishes a GitHub release with
+# module.json and module.zip attached — the two files Foundry installs a module from.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 1.0.1. Empty: the version already in module.json.'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency: release
+
+env:
+  REPO_URL: https://github.com/${{ github.repository }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick the version
+        id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          version="${INPUT_VERSION#v}"
+          if [ -z "$version" ]; then version="$(jq -r .version module.json)"; fi
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::'$version' is not a version like 1.2.3"
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "::error::Tag v$version already exists. Give a new version."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+
+      # The repository keeps the new version, so module.json there always names the last release.
+      - name: Write the version into module.json
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          jq --indent 2 --arg v "$VERSION" '.version = $v' module.json > module.tmp && mv module.tmp module.json
+          if ! git diff --quiet -- module.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Release v$VERSION" -- module.json
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
+
+      # The released manifest points at this very release's archive, so an old manifest
+      # never installs newer code; `manifest` stays on "latest" so Foundry finds updates.
+      - name: Build module.zip
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          mkdir -p build/module
+          cp -r module.json README.md lang scripts styles build/module/
+          jq --indent 2 \
+            --arg manifest "$REPO_URL/releases/latest/download/module.json" \
+            --arg download "$REPO_URL/releases/download/$TAG/module.zip" \
+            '.manifest = $manifest | .download = $download' module.json > build/module/module.json
+          cp build/module/module.json build/module.json
+          (cd build/module && zip -r ../module.zip .)
+          unzip -l build/module.zip
+
+      - name: Publish the release and its tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release create "$TAG" build/module.json build/module.zip \
+            --target "$(git rev-parse HEAD)" \
+            --title "$TAG" \
+            --generate-notes

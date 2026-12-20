@@ -5,15 +5,16 @@
 
 ## Установка
 
-1. Скачайте этот репозиторий (Code → Download ZIP или `git clone`) и положите его содержимое в папку
-   `Data/modules/space-cat-map-importer` в пользовательских данных Foundry. Имя папки должно быть именно
-   таким (должно получиться `Data/modules/space-cat-map-importer/module.json`):
+1. В Foundry откройте **Add-on Modules → Install Module** и вставьте в поле **Manifest URL**:
 
    ```
-   git clone https://github.com/v-sergei-pyshnoi/space-cat-map-import space-cat-map-importer
+   https://github.com/v-sergei-pyshnoi/space-cat-map-import/releases/latest/download/module.json
    ```
-2. Перезапустите Foundry, в мире откройте **Game Settings → Manage Modules** и включите
-   **Space Cat Map Importer**.
+2. В мире откройте **Game Settings → Manage Modules** и включите **Space Cat Map Importer**.
+
+Без установщика: скачайте `module.zip` со страницы [релизов](https://github.com/v-sergei-pyshnoi/space-cat-map-import/releases) и распакуйте его в папку
+`Data/modules/space-cat-map-importer` (должно получиться `Data/modules/space-cat-map-importer/module.json`),
+затем перезапустите Foundry.
 
 ## Как пользоваться
 
@@ -50,3 +51,9 @@ await api.importArchive(file, { folder: 'maps/x' });   // file — File или B
 
 - Импортировать может только мастер (нужны права на загрузку файлов и создание сцен).
 - Картинки кладутся в пользовательские данные Foundry (`data`); S3 и другие хранилища не поддержаны.
+
+## Выпуск версии
+
+В GitHub: **Actions → Release → Run workflow**, в поле укажите версию (например `1.0.1`); пустое поле —
+версия из `module.json`. Workflow запишет версию в `module.json`, соберёт `module.zip`, создаст тег
+`v<версия>` и опубликует релиз с `module.json` и `module.zip`.
