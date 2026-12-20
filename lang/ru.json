@@ -1,0 +1,23 @@
+{
+  "SCMI.Button": "Импорт карты Space Cat",
+  "SCMI.Title": "Импорт карт Space Cat",
+  "SCMI.Intro": "Выберите один или несколько архивов (.scmap.zip), скачанных из Space Cat Map Builder. Картинка будет загружена в указанную папку, сцена создана со стенами, дверями, окнами и светом.",
+  "SCMI.Files": "Архивы карт",
+  "SCMI.Folder": "Папка для картинок (в данных Foundry)",
+  "SCMI.Activate": "Открыть сцену после импорта",
+  "SCMI.Navigation": "Показать в панели навигации",
+  "SCMI.Import": "Импортировать",
+  "SCMI.Cancel": "Отмена",
+  "SCMI.Drop": "или перетащите архивы сюда",
+  "SCMI.NoFiles": "Архивы не выбраны.",
+  "SCMI.Working": "Импорт «{name}»…",
+  "SCMI.Done": "Сцена «{name}» создана: стен {walls}, источников света {lights}.",
+  "SCMI.Failed": "Не удалось импортировать «{file}»: {error}",
+  "SCMI.NotArchive": "это не архив карты Space Cat (нет map.json)",
+  "SCMI.BadFormat": "неизвестный формат архива «{format}» — обновите модуль",
+  "SCMI.NoScene": "в архиве нет сцены для этой версии Foundry",
+  "SCMI.NoImage": "в архиве нет картинки",
+  "SCMI.GMOnly": "Импортировать карты может только мастер.",
+  "SCMI.SettingFolder": "Папка для картинок карт",
+  "SCMI.SettingFolderHint": "Куда в данных Foundry складывать картинки импортированных карт."
+}

@@ -1,0 +1,23 @@
+{
+  "SCMI.Button": "Import Space Cat map",
+  "SCMI.Title": "Import Space Cat maps",
+  "SCMI.Intro": "Pick one or more archives (.scmap.zip) downloaded from Space Cat Map Builder. The picture is uploaded to the folder below and a scene is created with walls, doors, windows and lights.",
+  "SCMI.Files": "Map archives",
+  "SCMI.Folder": "Folder for pictures (in Foundry user data)",
+  "SCMI.Activate": "Open the scene after import",
+  "SCMI.Navigation": "Show in the navigation bar",
+  "SCMI.Import": "Import",
+  "SCMI.Cancel": "Cancel",
+  "SCMI.Drop": "or drop archives here",
+  "SCMI.NoFiles": "No archives selected.",
+  "SCMI.Working": "Importing “{name}”…",
+  "SCMI.Done": "Scene “{name}” created: {walls} walls, {lights} lights.",
+  "SCMI.Failed": "Could not import “{file}”: {error}",
+  "SCMI.NotArchive": "not a Space Cat map archive (no map.json)",
+  "SCMI.BadFormat": "unknown archive format “{format}” — update the module",
+  "SCMI.NoScene": "the archive has no scene for this Foundry version",
+  "SCMI.NoImage": "the archive has no picture",
+  "SCMI.GMOnly": "Only the GM can import maps.",
+  "SCMI.SettingFolder": "Folder for map pictures",
+  "SCMI.SettingFolderHint": "Where in Foundry user data the pictures of imported maps are stored."
+}

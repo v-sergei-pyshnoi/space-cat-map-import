@@ -1,0 +1,15 @@
+{
+  "id": "space-cat-map-importer",
+  "title": "Space Cat Map Importer",
+  "description": "Imports maps made with Space Cat Map Builder: pick the downloaded archive and get a ready scene with walls, doors, windows and lights.",
+  "version": "1.0.0",
+  "url": "https://github.com/v-sergei-pyshnoi/space-cat-map-import",
+  "compatibility": { "minimum": "12", "verified": "14" },
+  "authors": [{ "name": "Space Cat Map Builder" }],
+  "esmodules": ["scripts/importer.mjs"],
+  "styles": ["styles/importer.css"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "ru", "name": "Русский", "path": "lang/ru.json" }
+  ]
+}

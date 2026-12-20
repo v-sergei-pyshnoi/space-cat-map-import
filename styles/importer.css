@@ -1,0 +1,17 @@
+.scmi-form { display: flex; flex-direction: column; gap: 10px; }
+.scmi-form p { margin: 0; }
+.scmi-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.scmi-form label.scmi-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 400; }
+.scmi-form input[type='text'] { width: 100%; }
+.scmi-drop {
+  border: 2px dashed currentColor;
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+  opacity: 0.8;
+  transition: opacity 0.15s, background 0.15s;
+}
+.scmi-drop.over { opacity: 1; background: rgba(242, 184, 75, 0.18); }
+.scmi-drop input[type='file'] { width: 100%; margin-bottom: 6px; }
+.scmi-list { font-size: 0.9em; opacity: 0.85; min-height: 1.2em; }
+.scmi-open { width: 100%; margin: 4px 0; }
